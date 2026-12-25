@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakaláři – Nela Dvořáková</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f3f5f7;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #ccfbf1;
+    }
+
+    .student-info {
+      text-align: right;
+      font-size: 14px;
+    }
+
+    .student-sub {
+      font-size: 12px;
+      color: #ccfbf1;
+    }
+
+    .layout {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    @media (min-width: 768px) {
+      .layout {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    .sidebar {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .sidebar {
+        width: 220px;
+        flex-shrink: 0;
+      }
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    @media (min-width: 768px) {
+      .nav-list {
+        flex-direction: column;
+        overflow-x: visible;
+      }
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #374151;
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover:not(.active) {
+      background-color: #e5e7eb;
+    }
+
+    .nav-btn.active {
+      background-color: #0d9488;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .page-desc {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .grid-2-md {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .grade-item {
+      padding: 9px 0;
+      border-bottom: 1px solid #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .grade-item:last-child {
+      border-bottom: 0;
+    }
+
+    .grade-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .grade-date {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .grade-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background-color: #f0fdfa;
+      color: #115e59;
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .task-item {
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .due-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: #0f766e;
+      background-color: #f0fdfa;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .event-item {
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .event-date {
+      font-size: 12px;
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.schedule-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      border: 1px solid #e5e7eb;
+      padding: 8px;
+    }
+
+    .schedule-table thead th {
+      background-color: #f9fafb;
+      color: #374151;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .schedule-table tbody th {
+      background-color: #f9fafb;
+      color: #1f2937;
+      font-weight: 600;
+      text-align: left;
+      width: 108px;
+      vertical-align: top;
+    }
+
+    .period-time {
+      font-size: 11px;
+      font-weight: 400;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .schedule-cell {
+      background-color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      vertical-align: top;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .schedule-cell:hover {
+      background-color: #f9fafb;
+      border-color: #d1d5db;
+    }
+
+    .schedule-cell.selected {
+      background-color: #f3f4f6;
+      border-color: #9ca3af;
+    }
+
+    .cell-subject {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .cell-room {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #f3f4f6;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .detail-meta {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .detail-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .qual-row {
+      padding: 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .qual-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .qual-row:last-child {
+      border-bottom: 0;
+    }
+
+    .qual-subject {
+      font-weight: 600;
+      font-size: 14px;
+      color: #1f2937;
+    }
+
+    .qual-teacher {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .qual-grades {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qual-grade {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #e5e7eb;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .exam-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .exam-tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f766e;
+      background-color: #f0fdfa;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .exam-date {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .exam-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .exam-info {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .exam-scope {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">B</div>
+        <div>
+          <div class="brand-title">BAKALÁŘI</div>
+          <div class="brand-sub">Obchodní akademie a střední odborná škola • Obor Podnikání</div>
+        </div>
+      </div>
+      <div class="student-info">
+        <div style="font-weight: 600;">Nela Dvořáková</div>
+        <div class="student-sub">4. ročník • Podnikání</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="nav-list" aria-label="Hlavní navigace">
+        <button type="button" data-section="uvod" class="nav-btn active">Úvod</button>
+        <button type="button" data-section="rozvrh" class="nav-btn">Rozvrh</button>
+        <button type="button" data-section="kvalifikace" class="nav-btn">Kvalifikace</button>
+        <button type="button" data-section="pisemky" class="nav-btn">Písemky</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- 1. ÚVOD -->
+      <section id="section-uvod" class="section-panel active">
+        <div class="card">
+          <h1 class="page-title">Úvod</h1>
+          <p class="page-desc">Přehled průběžné klasifikace, domácích úkolů a plánu akcí</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Průběžné hodnocení (5 posledních známek)</h2>
+            <ul class="clean-list">
+              <li class="grade-item">
+                <div><strong>Účetnictví</strong> <span style="color:#6b7280;">– Rozvaha a výsledovka</span></div>
+                <div class="grade-meta">
+                  <span class="grade-date">14. 10.</span>
+                  <span class="grade-badge">2</span>
+                </div>
+              </li>
+              <li class="grade-item">
+                <div><strong>Chemie</strong> <span style="color:#6b7280;">– Laboratorní protokol</span></div>
+                <div class="grade-meta">
+                  <span class="grade-date">12. 10.</span>
+                  <span class="grade-badge">1</span>
+                </div>
+              </li>
+              <li class="grade-item">
+                <div><strong>Ekonomika</strong> <span style="color:#6b7280;">– Tržní mechanismus</span></div>
+                <div class="grade-meta">
+                  <span class="grade-date">9. 10.</span>
+                  <span class="grade-badge">2</span>
+                </div>
+              </li>
+              <li class="grade-item">
+                <div><strong>Matematika</strong> <span style="color:#6b7280;">– Finanční matematika</span></div>
+                <div class="grade-meta">
+                  <span class="grade-date">6. 10.</span>
+                  <span class="grade-badge">3</span>
+                </div>
+              </li>
+              <li class="grade-item">
+                <div><strong>Podnikání</strong> <span style="color:#6b7280;">– Podnikatelský záměr</span></div>
+                <div class="grade-meta">
+                  <span class="grade-date">2. 10.</span>
+                  <span class="grade-badge">1</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="card">
+              <h2 class="card-title">Domácí úkoly</h2>
+              <ul class="clean-list">
+                <li class="task-item">
+                  <div><strong>Marketing:</strong> <span style="color:#4b5563;">Návrh cílové skupiny pro fiktivní značku</span></div>
+                  <span class="due-badge">do 20. 10.</span>
+                </li>
+                <li class="task-item">
+                  <div><strong>Právo a administrativa:</strong> <span style="color:#4b5563;">Vyplnění vzorové kupní smlouvy</span></div>
+                  <span class="due-badge">do 22. 10.</span>
+                </li>
+                <li class="task-item">
+                  <div><strong>Český jazyk:</strong> <span style="color:#4b5563;">Úvaha na zadané téma (min. 250 slov)</span></div>
+                  <span class="due-badge">do 24. 10.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Plán akcí</h2>
+              <ul class="clean-list">
+                <li class="event-item">
+                  <span style="font-weight:500;">Exkurze – Regionální podnikatelské centrum</span>
+                  <span class="event-date">23. 10.</span>
+                </li>
+                <li class="event-item">
+                  <span style="font-weight:500;">Den otevřených dveří školy</span>
+                  <span class="event-date">30. 10.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ROZVRH -->
+      <section id="section-rozvrh" class="section-panel">
+        <div class="card">
+          <h1 class="page-title">Rozvrh</h1>
+          <p class="page-desc">Týdenní rozvrh hodin (Pondělí – Pátek, 1.–8. hodina). Kliknutím na hodinu zobrazíte podrobnosti.</p>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th>Hodina</th>
+                  <th>Pondělí</th>
+                  <th>Úterý</th>
+                  <th>Středa</th>
+                  <th>Čtvrtek</th>
+                  <th>Pátek</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="schedule-detail" class="card">
+          <div style="font-size:14px;color:#6b7280;">Klikněte na libovolnou hodinu v rozvrhu pro zobrazení učitele, učebny a času.</div>
+        </div>
+      </section>
+
+      <!-- 3. KVALIFIKACE -->
+      <section id="section-kvalifikace" class="section-panel">
+        <div class="card">
+          <h1 class="page-title">Kvalifikace</h1>
+          <p class="page-desc">Přehled předmětů, vyučujících a získaných známek</p>
+        </div>
+
+        <div class="card">
+          <div id="qualifications-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. PÍSEMKY -->
+      <section id="section-pisemky" class="section-panel">
+        <div class="card">
+          <h1 class="page-title">Písemky</h1>
+          <p class="page-desc">Přehled plánovaných písemných prací</p>
+        </div>
+
+        <div class="grid-2-md">
+          <div class="card">
+            <div class="exam-top">
+              <span class="exam-tag">Plánovaná písemka</span>
+              <span class="exam-date">19. 10. • 3. hodina</span>
+            </div>
+            <h2 class="exam-title">Účetnictví – Základy podvojného účetnictví</h2>
+            <p class="exam-info">Učebna E2 • Vyučující: Ing. Jana Malá</p>
+            <p class="exam-scope">Rozsah: účtové třídy, md a dal, jednoduché účetní případy.</p>
+          </div>
+
+          <div class="card">
+            <div class="exam-top">
+              <span class="exam-tag">Plánovaná písemka</span>
+              <span class="exam-date">22. 10. • 2. hodina</span>
+            </div>
+            <h2 class="exam-title">Ekonomika – Náklady, výnosy a hospodářský výsledek</h2>
+            <p class="exam-info">Učebna E1 • Vyučující: Mgr. Eva Horáková</p>
+            <p class="exam-scope">Rozsah: fixní a variabilní náklady, bod zvratu, zisk a ztráta.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PERIOD_TIMES = {
+        1: "08:00 – 08:45",
+        2: "08:55 – 09:40",
+        3: "09:50 – 10:35",
+        4: "10:55 – 11:40",
+        5: "11:50 – 12:35",
+        6: "12:45 – 13:30",
+        7: "13:40 – 14:25",
+        8: "14:35 – 15:20"
+      };
+
+      const DAYS = ["Pondělí", "Úterý", "Středa", "Čtvrtek", "Pátek"];
+
+      const SCHEDULE = {
+        1: {
+          Pondělí: { subject: "Účetnictví", room: "E2", teacher: "Ing. Jana Malá" },
+          Úterý: { subject: "Ekonomika", room: "E1", teacher: "Mgr. Eva Horáková" },
+          Středa: { subject: "Podnikání", room: "E2", teacher: "Ing. Petr Veselý" },
+          Čtvrtek: { subject: "Marketing", room: "E1", teacher: "Mgr. Lucie Svobodová" },
+          Pátek: { subject: "Angličtina", room: "AJ1", teacher: "Mgr. Klára Pokorná" }
+        },
+        2: {
+          Pondělí: { subject: "Ekonomika", room: "E1", teacher: "Mgr. Eva Horáková" },
+          Úterý: { subject: "Účetnictví", room: "E2", teacher: "Ing. Jana Malá" },
+          Středa: { subject: "Právo a administrativa", room: "E3", teacher: "JUDr. Pavel Černý" },
+          Čtvrtek: { subject: "Ekonomika", room: "E1", teacher: "Mgr. Eva Horáková" },
+          Pátek: { subject: "Podnikání", room: "E2", teacher: "Ing. Petr Veselý" }
+        },
+        3: {
+          Pondělí: { subject: "Podnikání", room: "E2", teacher: "Ing. Petr Veselý" },
+          Úterý: { subject: "Marketing", room: "E1", teacher: "Mgr. Lucie Svobodová" },
+          Středa: { subject: "Matematika", room: "M2", teacher: "Mgr. Kateřina Kovářová" },
+          Čtvrtek: { subject: "Účetnictví", room: "E2", teacher: "Ing. Jana Malá" },
+          Pátek: { subject: "Ekonomika", room: "E1", teacher: "Mgr. Eva Horáková" }
+        },
+        4: {
+          Pondělí: { subject: "Tělocvik", room: "TV1", teacher: "Mgr. Martin Navrátil" },
+          Úterý: { subject: "Právo a administrativa", room: "E3", teacher: "JUDr. Pavel Černý" },
+          Středa: { subject: "Chemie", room: "CH1", teacher: "Mgr. Marek Procházka" },
+          Čtvrtek: { subject: "Fyzika", room: "F2", teacher: "Mgr. Ondřej Král" },
+          Pátek: { subject: "Matematika", room: "M2", teacher: "Mgr. Kateřina Kovářová" }
+        },
+        5: {
+          Pondělí: { subject: "Informatika", room: "PC1", teacher: "Mgr. Tomáš Kučera" },
+          Úterý: { subject: "Angličtina", room: "AJ1", teacher: "Mgr. Klára Pokorná" },
+          Středa: { subject: "Angličtina", room: "AJ1", teacher: "Mgr. Klára Pokorná" },
+          Čtvrtek: { subject: "Čeština", room: "ČJ1", teacher: "Mgr. Josef Dvořák" },
+          Pátek: { subject: "Právo a administrativa", room: "E3", teacher: "JUDr. Pavel Černý" }
+        },
+        6: {
+          Pondělí: { subject: "Marketing", room: "E1", teacher: "Mgr. Lucie Svobodová" },
+          Úterý: { subject: "Informatika", room: "PC1", teacher: "Mgr. Tomáš Kučera" },
+          Středa: { subject: "Podnikání", room: "E2", teacher: "Ing. Petr Veselý" },
+          Čtvrtek: { subject: "Fyzika", room: "F2", teacher: "Mgr. Ondřej Král" },
+          Pátek: { subject: "Marketing", room: "E1", teacher: "Mgr. Lucie Svobodová" }
+        },
+        7: {
+          Pondělí: { subject: "Právo a administrativa", room: "E3", teacher: "JUDr. Pavel Černý" },
+          Úterý: { subject: "Chemie", room: "CH1", teacher: "Mgr. Marek Procházka" },
+          Středa: { subject: "Účetnictví", room: "E2", teacher: "Ing. Jana Malá" },
+          Čtvrtek: { subject: "Volno", room: "—", teacher: "—" },
+          Pátek: { subject: "Seminář podnikání", room: "E1", teacher: "Ing. Petr Veselý" }
+        },
+        8: {
+          Pondělí: { subject: "Volno", room: "—", teacher: "—" },
+          Úterý: { subject: "Volno", room: "—", teacher: "—" },
+          Středa: { subject: "Fyzika", room: "F2", teacher: "Mgr. Ondřej Král" },
+          Čtvrtek: { subject: "Volno", room: "—", teacher: "—" },
+          Pátek: { subject: "Volno", room: "—", teacher: "—" }
+        }
+      };
+
+      const QUALIFICATIONS = [
+        { subject: "Podnikání", teacher: "Ing. Petr Veselý", grades: [1, 2, 1] },
+        { subject: "Ekonomika", teacher: "Mgr. Eva Horáková", grades: [2, 2, 1] },
+        { subject: "Účetnictví", teacher: "Ing. Jana Malá", grades: [2, 3, 2] },
+        { subject: "Marketing", teacher: "Mgr. Lucie Svobodová", grades: [1, 1] },
+        { subject: "Právo a administrativa", teacher: "JUDr. Pavel Černý", grades: [2, 2] },
+        { subject: "Matematika", teacher: "Mgr. Kateřina Kovářová", grades: [3, 2, 3] },
+        { subject: "Chemie", teacher: "Mgr. Marek Procházka", grades: [1, 2] },
+        { subject: "Fyzika", teacher: "Mgr. Ondřej Král", grades: [2, 2] },
+        { subject: "Informatika", teacher: "Mgr. Tomáš Kučera", grades: [1, 1] },
+        { subject: "Angličtina", teacher: "Mgr. Klára Pokorná", grades: [1, 2] },
+        { subject: "Čeština", teacher: "Mgr. Josef Dvořák", grades: [2, 1] },
+        { subject: "Tělocvik", teacher: "Mgr. Martin Navrátil", grades: [1] },
+        { subject: "Seminář podnikání", teacher: "Ing. Petr Veselý", grades: [1, 1] }
+      ];
+
+      function showSection(target) {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-section") === target);
+        });
+        document.querySelectorAll(".section-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "section-" + target);
+        });
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const target = this.getAttribute("data-section");
+          if (target) {
+            showSection(target);
+          }
+        });
+      });
+
+      const scheduleBody = document.getElementById("schedule-body");
+      const scheduleDetail = document.getElementById("schedule-detail");
+
+      if (scheduleBody && scheduleDetail) {
+        for (let period = 1; period <= 8; period++) {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.innerHTML =
+            "<div>" +
+            period +
+            ". hodina</div><div class=\"period-time\">" +
+            PERIOD_TIMES[period] +
+            "</div>";
+          tr.appendChild(th);
+
+          DAYS.forEach((day) => {
+            const item = SCHEDULE[period][day];
+            const td = document.createElement("td");
+            td.className = "schedule-cell";
+            td.innerHTML =
+              '<div class="cell-subject">' +
+              item.subject +
+              '</div><div class="cell-room">' +
+              item.room +
+              "</div>";
+
+            td.addEventListener("click", function () {
+              document.querySelectorAll(".schedule-cell").forEach((c) => c.classList.remove("selected"));
+              td.classList.add("selected");
+
+              scheduleDetail.innerHTML =
+                '<div class="detail-header">' +
+                '<h2 class="detail-title">' +
+                item.subject +
+                "</h2>" +
+                '<span class="detail-meta">' +
+                day +
+                " • " +
+                period +
+                ". hodina (" +
+                PERIOD_TIMES[period] +
+                ")</span>" +
+                "</div>" +
+                '<div class="detail-grid">' +
+                '<div><span style="color:#6b7280;">Vyučující:</span> <strong>' +
+                item.teacher +
+                "</strong></div>" +
+                '<div><span style="color:#6b7280;">Učebna:</span> <strong>' +
+                item.room +
+                "</strong></div>" +
+                "</div>";
+            });
+
+            tr.appendChild(td);
+          });
+
+          scheduleBody.appendChild(tr);
+        }
+      }
+
+      const qualificationsList = document.getElementById("qualifications-list");
+      if (qualificationsList) {
+        QUALIFICATIONS.forEach((row) => {
+          const div = document.createElement("div");
+          div.className = "qual-row";
+
+          const gradesHtml = row.grades
+            .map((g) => '<span class="qual-grade">' + g + "</span>")
+            .join("");
+
+          div.innerHTML =
+            "<div>" +
+            '<div class="qual-subject">' +
+            row.subject +
+            "</div>" +
+            '<div class="qual-teacher">' +
+            row.teacher +
+            "</div>" +
+            "</div>" +
+            '<div class="qual-grades">' +
+            gradesHtml +
+            "</div>";
+
+          qualificationsList.appendChild(div);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
